@@ -253,7 +253,7 @@ parameter "mode".
 
 Valid write values for `mode` are `off`, `auto`, `heat`, and `cool`.
 Additional read values for mode are `electric` and `heatpump` indicating "heat pump only" or "electric heat only" have been selected at the thermostat 
-Values for `fanMode` are `auto`, `low`, `med`, and `high`.
+Values for `fanMode` are `auto`, `low`, `medium`, and `high`.
 
 #### GET /api/zones/config
 
@@ -292,7 +292,7 @@ dictionary.  These parameters may for now also be inside the per-zone structures
 	 "currentHumidity":46,
 	 "targetHumidity":0,
 	 "zoneName":"Upstairs",
-	 "fanMode":"med",
+	 "fanMode":"medium",
 	 "hold":false,
 	 "heatSetpoint":73,
 	 "coolSetpoint":83,
@@ -369,7 +369,7 @@ This call is also supported as "GET /api/zone/1/heatpump" for backward compatibi
 }
 ```
 
-All parameters are optional.  A single parameter may be updated by sending a JSON document containing only that parameter.  Vacation mode is disabled by setting `days` to `0`.  Valid values for `fanMode` are `auto`, `low`, `med`, and `high`.
+All parameters are optional.  A single parameter may be updated by sending a JSON document containing only that parameter.  Vacation mode is disabled by setting `days` to `0`.  Valid values for `fanMode` are `auto`, `low`, `medium`, and `high`.
 
 ## MQTT API
 
@@ -415,7 +415,7 @@ Global Vacation topics, apply to all zones:
 * `infinitive/vacation/maxTemp`: will be used as the cool setpoint when in Vacation mode
 * `infinitive/vacation/minHumidity`: minimum humidity paramater when in Vacation mode
 * `infinitive/vacation/maxHumidity`: maximum humidity paramater when in Vacation mode
-* `infinitive/vacation/fanMode`: will be used as the fan mode when in Vacation mode: `low`, `med`, `high`, `auto`
+* `infinitive/vacation/fanMode`: will be used as the fan mode when in Vacation mode: `low`, `medium`, `high`, `auto`
 
 Experimental, may change or disappear over time:
 * `infinitive/coilTemp`: coil temp reported by outdoor unit, in 0.125-degree resolution
@@ -427,7 +427,7 @@ Reported per zone, where X is a zone number 1-8:
 * `infinitive/zone/X/humidity`: current humidity as reported by thermostat, in percent RH
 * `infinitive/zone/X/coolSetpoint`: current cool set point, in whole degrees
 * `infinitive/zone/X/heatSetpoint`: current heat set point, in whole degrees
-* `infinitive/zone/X/fanMode`: current fan mode setting, Home Assistant compatible: `low`, `med`, `high`, `auto`
+* `infinitive/zone/X/fanMode`: current fan mode setting, Home Assistant compatible: `low`, `medium`, `high`, `auto`
 * `infinitive/zone/X/hold`: bool flag for Hold setting, `false` or `true` (not really useful with HA -- use `preset` instead)
 * `infinitive/zone/X/preset`: HA-style "preset" flag; currently `hold`, `vacation`, or `none`
 * `infinitive/zone/X/damperPos`: zone damper position reported by zoning unit, 0-100 as whole number percent where 100 is fully open
@@ -479,7 +479,7 @@ mqtt:
         - "auto"
       fan_modes:
         - "high"
-        - "med"
+        - "medium"
         - "low"
         - "auto"
       preset_modes:

@@ -42,7 +42,7 @@ func rawFanModeToString(mode uint8) string {
 	case 1:
 		return "low"
 	case 2:
-		return "med"
+		return "medium"
 	case 3:
 		return "high"
 	default:
@@ -56,7 +56,7 @@ func stringFanModeToRaw(mode string) (uint8, bool) {
 		return 0, true
 	case "low":
 		return 1, true
-	case "med":
+	case "medium":
 		return 2, true
 	case "high":
 		return 3, true
