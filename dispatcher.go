@@ -211,7 +211,7 @@ func mqttOnConnect(cl mqtt.Client) {
 		{ "/rawMode", "Raw Mode", "", "measurement", "", "hvac-sensors-rawmode", a},
 		{ "/blowerRPM", "Blower RPM", "", "measurement", "RPM", "hvac-sensors-blowerrpm", a},
 		{ "/airflowCFM", "Airflow CFM", "", "measurement", "CFM", "hvac-sensors-aflo", a},
-		//{ "/staticPressure", "Static Pressure", "distance", "measurement", "in", "hvac-sensors-ahsp", a},
+		{ "/staticPressure", "Static Pressure", "distance", "measurement", "in", "hvac-sensors-ahsp", a},
 		{ "/coolStage", "Cool Stage", "", "measurement", "", "hvac-sensors-acstage", a},
 		{ "/heatStage", "Heat Stage", "", "measurement", "", "hvac-sensors-heatstage", a},
 		{ "/action", "Action", "enum", "", "", "hvac-sensors-actn", a},
